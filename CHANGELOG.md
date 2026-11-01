@@ -2,6 +2,25 @@
 
 This file tracks the major updates of the [base_dl_project](https://github.com/yui-mhcp/base_dl_project) project. For the global, cross-project overview of all the `yui-mhcp` repositories, see the [central CHANGELOG](https://github.com/yui-mhcp/yui-mhcp/blob/main/CHANGELOG.md) :smile:
 
+## [v1.1.0] - 01/11/2026 - November update ! :yum:
+
+Minor release : the `BaseModel` image training now supports data augmentation, and the foundation is synced with [data_processing v1.1.0](https://github.com/yui-mhcp/data_processing/blob/main/CHANGELOG.md) !
+
+### Major updates
+
+- The `ImageMixin` now relies on the new `utils.image.image_augmentation` module : `augment_image` applies the `augment_methods` (box-safe, pixel-only methods by default : `noise`, `brightness`, `contrast`, + `hue` / `saturation` for RGB images) with the `augment_prct` probability, both set by `fit` through `training_hparams`. This fixes the image models training (e.g., `YOLO` in the [detection](https://github.com/yui-mhcp/detection) project)
+- The shared `utils` / `loggers` / `models/core` foundation has been synced (see the [data_processing CHANGELOG](https://github.com/yui-mhcp/data_processing/blob/main/CHANGELOG.md)) : new `image_augmentation` module, `Tokenizer` support of `transformers 5`, new `TensorRTLLMAPIRuntime` (TensorRT-LLM `LLM API`), new append-only `JSONLDatabase`, `keras 3.16` compatibility and an extended test suite
+
+### Minor updates
+
+- `keras 3.16` compatibility of the shared `architectures` : the RNN masking is explicitly re-enabled (`enable_rnn_masking`), `backend_rnn` resolves the moved `keras.src.backend.rnn` module, and the masks are handled through `get_keras_mask` / `set_keras_mask` instead of the private `_keras_mask` attribute
+- `BaseModel` correctly handles a `pd.DataFrame` as `predict` inputs (converted to its rows as `dict`)
+- The `TextMixin` supports the `trt_llm_api` runtime (encoder-decoder detection from the checkpoint config)
+
+### Bugs fixed
+
+- `pip install -e .` works again with the recent `setuptools` versions : the `License ::` classifier, superseded by the PEP 639 `license` expression (`AGPL-3.0-or-later`), has been removed from the `pyproject.toml`
+
 ## [v1.0.0] - 21/07/2026 - Major refactoring release ! :yum:
 
 First tagged release (`v1.0.0`) following a large refactoring of the `BaseModel` foundation, built on top of the shared `utils` / `loggers` socle (see the [data_processing CHANGELOG](https://github.com/yui-mhcp/data_processing/blob/main/CHANGELOG.md)) !

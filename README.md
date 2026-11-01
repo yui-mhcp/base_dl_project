@@ -2,11 +2,11 @@
 
 ![Python](https://img.shields.io/badge/python-3.12-blue.svg)
 ![License](https://img.shields.io/badge/licence-AGPL--3.0-green.svg)
-![Version](https://img.shields.io/badge/version-1.0.0-orange.svg)
+![Version](https://img.shields.io/badge/version-1.1.0-orange.svg)
 
 This repository provides a simple and comprehensive example to use the `BaseModel` interface. This allows to easily create new models to experiment, train, and use the trained model. The primary objective is to facilitate the learning and comprehension of Deep Learning (DL), and provide convenient methods to make your project easier!
 
-Check the [CHANGELOG](https://github.com/yui-mhcp/yui-mhcp/blob/main/CHANGELOG.md) file to have a global overview of the latest modifications! :yum:
+Check the [CHANGELOG](CHANGELOG.md) file for the latest updates of this project, and the [global CHANGELOG](https://github.com/yui-mhcp/yui-mhcp/blob/main/CHANGELOG.md) for a cross-project overview ! :yum:
 
 ## Project structure
 
@@ -41,7 +41,7 @@ Check the [CHANGELOG](https://github.com/yui-mhcp/yui-mhcp/blob/main/CHANGELOG.m
 │   │   │   ├── audio_mixin.py           : audio processing functions
 │   │   │   ├── checkpoint_mixin.py      : checkpoint / weights management
 │   │   │   ├── classification_mixin.py  : classification utilities
-│   │   │   ├── image_mixin.py           : image processing functions
+│   │   │   ├── image_mixin.py           : image processing functions (+ data augmentation via `utils.image.augment_image`)
 │   │   │   ├── processing_mixin.py      : generic input / output processing
 │   │   │   ├── text_mixin.py            : text encoding / decoding / processing
 │   │   │   └── training_mixin.py        : training loop / `fit` utilities
@@ -58,11 +58,13 @@ Check the [CHANGELOG](https://github.com/yui-mhcp/yui-mhcp/blob/main/CHANGELOG.m
 ├── utils                   : shared data-processing / keras utilities*
 ├── example_classifier.ipynb    : jupyter notebook with a basic classifier example
 ├── CHANGELOG.md                : project-specific changelog
+├── CITATION.cff                : citation metadata
 ├── CONTRIBUTING.md             : contribution guidelines
 ├── INSTALLATION.md             : shared GPU environment installation guide
 ├── LICENCE                     : project license file
 ├── pyproject.toml              : project metadata, dependencies and tooling config
-└── README.md                   : this file
+├── README.md                   : this file
+└── __version__.py              : single-source project version
 ```
 
 \* The `loggers`, `utils` and most of the `tests` tree are the shared foundation maintained in [the data_processing repository](https://github.com/yui-mhcp/data_processing) — check it for more information on these modules.
