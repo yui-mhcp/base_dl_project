@@ -2,7 +2,9 @@
 
 ![Python](https://img.shields.io/badge/python-3.12-blue.svg)
 ![License](https://img.shields.io/badge/licence-AGPL--3.0-green.svg)
-![Version](https://img.shields.io/badge/version-1.1.0-orange.svg)
+![Version](https://img.shields.io/badge/version-1.2.0-orange.svg)
+
+> :warning: **Read-only copy** : this repository is a copy of [companion](https://github.com/yui-mhcp/companion), the main `yui-mhcp` project, specialized in the `BaseModel` interface. It is updated at each release, and keeps its own documentation, notebooks and learning resources. Please open your issues and pull requests in [companion](https://github.com/yui-mhcp/companion/issues) ! :smile:
 
 This repository provides a simple and comprehensive example to use the `BaseModel` interface. This allows to easily create new models to experiment, train, and use the trained model. The primary objective is to facilitate the learning and comprehension of Deep Learning (DL), and provide convenient methods to make your project easier!
 
@@ -53,7 +55,8 @@ Check the [CHANGELOG](CHANGELOG.md) file for the latest updates of this project,
 │   ├── example                  : example implementations
 │   │   └── mnist_classifier.py      : example MNIST classifier
 │   └── weights_converter.py     : utilities to convert weights between different models
-├── pretrained_models       : pretrained checkpoints (the example MNIST classifier)
+├── pretrained_models       : the models you create, with their checkpoints
+├── runtimes                : model runtimes (`keras`, `transformers`, `ONNX`, `TensorRT`, `TensorRT-LLM` and `llama.cpp`)*
 ├── tests                   : `pytest` suite mirroring the `utils` / `loggers` / model tree*
 ├── utils                   : shared data-processing / keras utilities*
 ├── example_classifier.ipynb    : jupyter notebook with a basic classifier example
@@ -67,7 +70,7 @@ Check the [CHANGELOG](CHANGELOG.md) file for the latest updates of this project,
 └── __version__.py              : single-source project version
 ```
 
-\* The `loggers`, `utils` and most of the `tests` tree are the shared foundation maintained in [the data_processing repository](https://github.com/yui-mhcp/data_processing) — check it for more information on these modules.
+\* The `loggers`, `runtimes`, `utils` and most of the `tests` tree are the shared foundation maintained in [companion](https://github.com/yui-mhcp/companion) — check the [data_processing](https://github.com/yui-mhcp/data_processing) repository for more information on the `loggers` and `utils` modules.
 
 All projects also contain a `README.md` file, that provides general information on the project features/usage and links (tutorials/projects) related to the topic, and some `example_*.ipynb` notebooks for practical usage examples.
 
@@ -113,13 +116,13 @@ from utils.datasets import get_dataset
 model = MNISTClassifier(input_size = (28, 28, 1), labels = list(range(10)), name = 'my_classifier')
 print(model)
 
-# 2. ... or load the provided pretrained checkpoint
-model = get_pretrained('mnist_classifier')
-model.compile()
-
-# 3. Train on a dataset (here the keras MNIST dataset)
+# 2. ... train it on a dataset (here the keras MNIST dataset) ...
 train, valid = get_dataset('mnist', source = 'keras')
+model.compile()
 model.fit(train, validation_data = valid, epochs = 5, batch_size = 64)
+
+# 3. ... and restore it later by its name (it is saved in `pretrained_models/my_classifier`) !
+model = get_pretrained('my_classifier')
 ```
 
 See the `example_classifier.ipynb` notebook for the full walkthrough (dataset loading, training, evaluation and prediction). :smile:

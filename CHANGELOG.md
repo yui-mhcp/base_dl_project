@@ -2,6 +2,29 @@
 
 This file tracks the major updates of the [base_dl_project](https://github.com/yui-mhcp/base_dl_project) project. For the global, cross-project overview of all the `yui-mhcp` repositories, see the [central CHANGELOG](https://github.com/yui-mhcp/yui-mhcp/blob/main/CHANGELOG.md) :smile:
 
+## [v1.2.0] - 25/12/2026 - Christmas update ! :yum:
+
+The `runtimes` get their own module, and this project becomes a specialized copy of [companion](https://github.com/yui-mhcp/companion) !
+
+### Major updates
+
+- This repository becomes a **read-only copy** of [companion](https://github.com/yui-mhcp/companion), the new main repository of the `yui-mhcp` projects. It keeps its own documentation and notebooks, but the issues and pull requests are now welcome in [companion](https://github.com/yui-mhcp/companion/issues) !
+- **[BREAKING CHANGE]** The runtimes have moved from `utils/keras/runtimes` to the new `runtimes` module, at the root of the project : replace `from utils.keras import build_runtime` by `from runtimes import build_runtime`
+- **[BREAKING CHANGE]** The legacy TensorRT-LLM engines have been removed (`runtime = 'trt_llm'`, `CustomModelRunnerCpp` and the `BERT` runtime) : use the `LLM API` instead (`runtime = 'trt_llm_api'`)
+- New `llama_cpp` runtime (`runtimes/llama_cpp/`) : quantized (`GGUF`) language and embedding models, through the `llama-server` of [llama.cpp](https://github.com/ggml-org/llama.cpp), without CUDA toolkit, `torch` nor `tensorflow` !
+
+### Minor updates
+
+- `models.get_pretrained` accepts the `class` of the model (`{module}:{class}`, e.g. `models.nlu.qwen3_5:Qwen3_5`) : the model is created if it does not exist yet, and only its module is imported
+- `BaseModel.predict` accepts a custom function (`fn`), called instead of `infer`
+- The shared `utils` / `loggers` foundation has been synced (see the [data_processing CHANGELOG](https://github.com/yui-mhcp/data_processing/blob/main/CHANGELOG.md))
+- New tests for the `runtimes`, and for the dependencies between the modules (`tests/test_layers.py`)
+- The [installation guide](INSTALLATION.md) has been updated : `llama.cpp` section, and `tensorrt_llm 1.4.0rc6` with `torch 2.15`
+
+### Bugs fixed
+
+- `get_pretrained` gives a clear error when the `pretrained_models` directory does not exist
+
 ## [v1.1.0] - 01/11/2026 - November update ! :yum:
 
 Minor release : the `BaseModel` image training now supports data augmentation, and the foundation is synced with [data_processing v1.1.0](https://github.com/yui-mhcp/data_processing/blob/main/CHANGELOG.md) !
